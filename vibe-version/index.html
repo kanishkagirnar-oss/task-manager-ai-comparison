@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        .add-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #5a67d8;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .filters button {
+            flex: 1;
+            margin: 2px;
+            padding: 8px;
+            border-radius: 8px;
+            border: none;
+            background: #eee;
+            cursor: pointer;
+        }
+
+        .filters button:hover {
+            background: #ddd;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        li:hover {
+            transform: scale(1.02);
+        }
+
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Task Manager</h1>
+
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Enter task...">
+        <button class="add-btn" onclick="addTask()">Add</button>
+    </div>
+
+    <div class="filters">
+        <button onclick="showAll()">All</button>
+        <button onclick="showActive()">Active</button>
+        <button onclick="showCompleted()">Completed</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let text = input.value.trim();
+
+        if (text === "") return;
+
+        let li = document.createElement("li");
+
+        let span = document.createElement("span");
+        span.innerText = text;
+
+        span.onclick = function () {
+            span.classList.toggle("completed");
+        };
+
+        let delBtn = document.createElement("button");
+        delBtn.innerText = "X";
+        delBtn.className = "delete-btn";
+
+        delBtn.onclick = function () {
+            li.remove();
+        };
+
+        li.appendChild(span);
+        li.appendChild(delBtn);
+
+        document.getElementById("taskList").appendChild(li);
+
+        input.value = "";
+    }
+
+    function showAll() {
+        document.querySelectorAll("li").forEach(li => li.style.display = "flex");
+    }
+
+    function showActive() {
+        document.querySelectorAll("li").forEach(li => {
+            let span = li.querySelector("span");
+            li.style.display = span.classList.contains("completed") ? "none" : "flex";
+        });
+    }
+
+    function showCompleted() {
+        document.querySelectorAll("li").forEach(li => {
+            let span = li.querySelector("span");
+            li.style.display = span.classList.contains("completed") ? "flex" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
